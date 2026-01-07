@@ -1,5 +1,6 @@
 #include "countdown_action_server.h"
 #include <iostream>
+#include <sstream>
 
 CountdownActionServer::CountdownActionServer(const rclcpp::NodeOptions &options)
 : Node("countdown_action_server", options)
@@ -66,7 +67,9 @@ void CountdownActionServer::execute(
     {
         feedback->feedback = n;
         goal_handle->publish_feedback(feedback);
-        RCLCPP_INFO(this->get_logger(), "Publish feedback");
+        std::stringstream ss;
+        ss << "Publish feedback: " << n << std::endl;
+        RCLCPP_INFO(this->get_logger(), ss.str().c_str());
         loop_rate.sleep();
     }
 
